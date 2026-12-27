@@ -2,12 +2,10 @@
 int main() {
     FILE *fptr1, *fptr2, *fptr3;
     char str[1000], name[100];
-    int choice, count = 1, n = 0, i, result, error = 0;
+    int choice, i;
 
     do {
-        count = 1;
-        n = 0;
-        error = 0;
+        int count = 1, n = 0;
 
         printf("========================================\n");
         printf("           TEXT FILE UTILITY            \n");
@@ -19,6 +17,7 @@ int main() {
         printf("========================================\n");
         printf("Enter your choice (1-4): ");
         if (scanf("%d", &choice) != 1) {
+            printf("\nInvalid input. Exiting.\n");
             break;
         }
 
@@ -26,27 +25,27 @@ int main() {
             fptr1 = fopen("sample1.txt", "r");
             if (fptr1 == NULL) {
                 printf("File doesn't exist\n");
-                continue;
+                return 1;
             }
             fptr2 = fopen("copy.txt", "w");
             if (fptr2 == NULL) {
                 printf("Cannot create file\n");
                 fclose(fptr1);
-                continue;
+                return 1;
             }
             while (fgets(str, 1000, fptr1) != NULL) {
-                result = fputs(str, fptr2);
-                if (result == EOF) {
-                    error = 1;
+                if (fputs(str, fptr2) == EOF) {
+                    printf("Write error\n");
+                    break;
                 }
             }
-            if (!feof(fptr1)) {
-                error = 1;
-            }
+            if (ferror(fptr1))
+                printf("Read error\n");
             fclose(fptr1);
-            if (fclose(fptr2) != 0) {
-                error = 1;
-            }
+            if (fclose(fptr2) != 0)
+                printf("Write error\n");
+            else
+                printf("Done\n");
         }
         else if (choice == 2) {
             printf("How many files to merge: ");
@@ -58,58 +57,58 @@ int main() {
             fptr3 = fopen("merged.txt", "w");
             if (fptr3 == NULL) {
                 printf("Cannot create file\n");
-                continue;
+                return 1;
             }
             for (i = 1; i <= n; i++) {
                 printf("Enter file %d: ", i);
-                scanf("%99s", name);
+                scanf(" %99[^\n]", name);
                 fptr1 = fopen(name, "r");
                 if (fptr1 == NULL) {
                     printf("File doesn't exist\n");
-                    error = 1;
-                    break;
+                    fclose(fptr3);
+                    return 1;
                 }
                 while (fgets(str, 1000, fptr1) != NULL) {
-                    result = fputs(str, fptr3);
-                    if (result == EOF) {
-                        error = 1;
+                    if (fputs(str, fptr3) == EOF) {
+                        printf("Write error\n");
+                        break;
                     }
                 }
-                if (!feof(fptr1)) {
-                    error = 1;
-                }
+                if (ferror(fptr1))
+                    printf("Read error\n");
                 fclose(fptr1);
             }
-            if (fclose(fptr3) != 0) {
-                error = 1;
-            }
+            if (fclose(fptr3) != 0)
+                printf("Write error\n");
+            else
+                printf("Done\n");
         }
         else if (choice == 3) {
             fptr1 = fopen("sample1.txt", "r");
             if (fptr1 == NULL) {
                 printf("File doesn't exist\n");
-                continue;
+                return 1;
             }
             fptr2 = fopen("numbered.txt", "w");
             if (fptr2 == NULL) {
                 printf("Cannot create file\n");
                 fclose(fptr1);
-                continue;
+                return 1;
             }
             while (fgets(str, 1000, fptr1) != NULL) {
-                result = fprintf(fptr2, "%d: %s", count, str);
-                if (result < 0) {
-                    error = 1;
+                if (fprintf(fptr2, "%d: %s", count, str) < 0) {
+                    printf("Write error\n");
+                    break;
                 }
                 count++;
             }
-            if (!feof(fptr1)) {
-                error = 1;
-            }
+            if (ferror(fptr1))
+                printf("Read error\n");
             fclose(fptr1);
-            if (fclose(fptr2) != 0) {
-                error = 1;
-            }
+            if (fclose(fptr2) != 0)
+                printf("Write error\n");
+            else
+                printf("Done\n");
         }
         else if (choice == 4) {
             printf("\nExiting program. Goodbye!\n");
@@ -120,12 +119,6 @@ int main() {
             continue;
         }
 
-        if (error == 1) {
-            printf("Something went wrong\n");
-        }
-        else {
-            printf("Done\n");
-        }
     } while (choice != 4);
 
     return 0;
