@@ -7,15 +7,12 @@ How to compile: gcc code1.c -o code1
 How to run: ./code1 (on Windows, code1.exe). Keep sample1.txt in the same folder.
 
 Sample input (sample1.txt):
-
 apple
-
 banana
 
 Sample output (choose 3, saved in numbered.txt):
-
 1: apple
-
 2: banana
 
-Choice 1 copies sample1.txt to copy.txt. Choice 2 asks for file names and merges them into merged.txt.
+Choice 1 copies sample1.txt to copy.txt. 
+Choice 2 asks for file names and merges them into merged.txt.
