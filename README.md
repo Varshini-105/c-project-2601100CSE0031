@@ -1,23 +1,21 @@
-# Text File Utility
+Text File Utility
 
-## What it does
-A C program that copies a file, merges two or more files and adds line numbers.
+What it does: A C program that copies a file, merges two or more files and adds line numbers.
 
-## Compile and run
-    gcc code1.c -o code1
-    ./code1
+How to compile: gcc code1.c -o code1
 
-On Windows, run `code1.exe` instead. Keep `sample1.txt` in the same folder.
+How to run: ./code1 (on Windows, code1.exe). Keep sample1.txt in the same folder.
 
-## Sample input and output
-`sample1.txt`:
+Sample input (sample1.txt):
 
-    apple
-    banana
+apple
 
-Choose `3`. Output in `numbered.txt`:
+banana
 
-    1: apple
-    2: banana
+Sample output (choose 3, saved in numbered.txt):
 
-Choice `1` copies `sample1.txt` to `copy.txt`. Choice `2` asks for file names and merges them into `merged.txt`.
+1: apple
+
+2: banana
+
+Choice 1 copies sample1.txt to copy.txt. Choice 2 asks for file names and merges them into merged.txt.
