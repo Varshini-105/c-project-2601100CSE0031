@@ -3,10 +3,10 @@
 What it does:   
 A C program that copies a file, merges two or more files and adds line numbers.     
 
-To compile:  
+How to compile:  
 gcc code1.c -o code1    
 
-To run:   
+How to run:   
 ./code1 (on Windows, code1.exe). Keep sample1.txt in the same folder.       
 
 Choice 1 copies sample1.txt to copy.txt.   
