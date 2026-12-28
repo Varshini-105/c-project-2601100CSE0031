@@ -1,4 +1,4 @@
-Text File Utility
+#Text File Utility
 
 What it does: A C program that copies a file, merges two or more files and adds line numbers.   
 To compile: gcc code1.c -o code1    
