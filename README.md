@@ -4,13 +4,28 @@ What it does: A C program that copies a file, merges two or more files and adds 
 To compile: gcc code1.c -o code1    
 To run: ./code1 (on Windows, code1.exe). Keep sample1.txt in the same folder.    
 
-Sample input (sample1.txt):  
+Choice 1 copies sample1.txt to copy.txt.   
+Choice 2 asks for file names and merges them into merged.txt.    
+Choice 3 takes sample1.txt content and adds prefixed numbering to all lines.    
+
+# Sample Input-   
+sample1.txt:     
+apple    
+banana   
+
+sample2.txt:   
+orange   
+
+# Sample Output-   
+copy.txt:   
+apple   
+banana   
+
+merged.txt:    
 apple  
-banana
-
-Sample output (choose 3, saved in numbered.txt):  
-1: apple  
-2: banana
-
-Choice 1 copies sample1.txt to copy.txt.  
-Choice 2 asks for file names and merges them into merged.txt.
+banana  
+orange   
+  
+numbered.txt:   
+1: apple    
+2: banana  
